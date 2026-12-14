@@ -1,0 +1,3 @@
+{'checks': 106004, 'deficit': 5, 'extra2': 5, 'extra3': 5, 'forced': 151, 'marked low': 5, 'paired': 5, 'rediscovered': 31, 'slack': 5, 'special enough': 45, 'special few': 45, 'three sides': 1, 'units': 5, 'unmarked large': 10, 'unmarked low': 10, 'zero': 5}
+{'avoid special': 45, 'double 1': 5, 'double 2': 1, 'marked large 0': 35, 'marked large 1': 30, 'marked small 0': 5, 'plain large 0': 10, 'plain small 0': 11, 'plain small 1': 60, 'special triple': 45, 'trim deficit': 5, 'trim zero': 5}
+PASS

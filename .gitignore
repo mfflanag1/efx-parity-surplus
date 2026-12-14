@@ -1,0 +1,9 @@
+*.aux
+*.out
+*.fls
+*.fdb_latexmk
+manuscript.log
+__pycache__/
+*.pyc
+tmp/
+supplement/tmp/

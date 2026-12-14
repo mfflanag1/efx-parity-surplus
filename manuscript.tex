@@ -1,0 +1,291 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.08in,top=1.04in,bottom=1.03in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath,amsthm,newtxmath,booktabs,array,xcolor,microtype,fancyhdr,needspace,hyperref}
+\definecolor{ink}{HTML}{142B43}\definecolor{accent}{HTML}{00645C}
+\hypersetup{pdftitle={Parity Matching and Surplus Thresholds for Bi-Valued Chore EFX},pdfauthor={Maxwell Flanagan},colorlinks=true,citecolor=accent,urlcolor=accent,linkcolor=accent}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Maxwell Flanagan}\fancyhead[R]{\small\color{accent}Parity Matching and Surplus Thresholds for Bi-Valued Chore EFX}
+\fancyfoot[C]{\small\thepage}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{1.2em}\setlength{\parskip}{3pt}
+\linespread{1.036}
+\raggedbottom
+\clubpenalty=10000\widowpenalty=10000
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\step}[1]{\Needspace{5\baselineskip}\par\medskip\noindent\textbf{\color{accent}#1}\par\nobreak\noindent}
+\newcommand{\code}[1]{\texttt{#1}}
+\begin{document}
+\color{ink}
+\thispagestyle{plain}
+\noindent{\color{accent}\rule{\linewidth}{1.3pt}}\par
+\noindent{\sffamily\small\color{accent}\bfseries FAIR DIVISION\quad / \quad PREPRINT 1 \hfill 13 DECEMBER 2026}\par\medskip
+\noindent{\LARGE\bfseries Parity Matching and Surplus Thresholds for Bi-Valued Chore EFX}\par\vspace{4pt}
+\noindent{\large\href{https://orcid.org/0009-0004-0602-1440}{Maxwell Flanagan}}\par\vspace{2pt}
+\noindent{\small Independent researcher, Brooklyn, NY, USA}\par\medskip
+\noindent\textbf{Abstract.}\enspace
+We propose a pure hand proof (using no finite census or computer-assisted case enumeration) that for any population $n$, $m = 2n + s$ indivisible chores ($5 \le s \le n$), and additive costs drawn from a common positive pair $\{\alpha,\beta\}$, a complete EFX allocation exists across every feasible count of visible chores whenever every nonempty agent group collectively sees at least $s - 1$ more cheap chores than members ($\lambda \ge s - 1$; Theorem~AH). All $n$ cost rows may be distinct, and an allocation is computable in polynomial time for explicit chores and rational prices. For large visible inventories, a general-graph parity gadget selects all triple and quadruple owners simultaneously; when no perfect matching exists, a Tutte--Berge minimizing deletion exposes private-stock components admitting cyclic reservation exchanges or separated-side quotas. Lower visible inventories and internal-concentration projections reduce to two bundled pure-hand-proof core lemmas (Theorems~AC and repaired~AG, included in the supplement). Unrestricted arbitrary-population existence, lower surpluses ($\lambda < s - 1$), personalized cost pairs, and Pareto efficiency remain open here.
+\par\medskip
+\section{The inventory restriction disappears}
+Let \(n\) agents divide \(m=2n+s\) labelled indivisible chores. Costs are additive and drawn from the same positive pair, normalized to \(1,r\) with \(r\ge1\). An agent sees her cheap chores. Keep the cheap and high labels at a tie. Call an item visible if at least one agent sees it, and empty otherwise. For a group \(A\) let \(N(A)\) be the union of its cheap sets. Write \[
+ f(A)=|N(A)|-|A|,\qquad \lambda=\min_{A\ne\varnothing} f(A),\qquad
+ |N(V)|=n+s+j
+\] for population \(V\). The number of empty items is \(n-j\).
+
+\textbf{Theorem AH.} Assume \(5\le s\le n\) and \(\lambda\ge s-1\). For every \(r\ge1\) there is a complete EFX allocation, meaning a partition into piles \(X_i\) such that \[
+ c_i(X_i\setminus\{z\})\le c_i(X_l)\qquad
+ (i\ne l,\ z\in X_i).
+\] There is a polynomial algorithm for rational prices and explicitly listed items. The agents may all have different cost rows.
+
+The condition permits every feasible \(j\), from \(-1\) through \(n\). With six agents and seventeen chores it suffices that every nonempty group collectively sees at least four more chores than members. Lower surpluses remain open here.
+
+\step{The proof strategy}
+
+The earlier note AG stopped at \(j=s-2\). The next value requires one four-item cheap pile and several triples in the previous construction. We instead select all the owners simultaneously by a matching in a general graph. If no perfect matching exists, the odd components of a maximizing deletion set reveal groups with enough private items to exchange across groups. The same argument covers the case of still more visible chores.
+
+Sections 2 and 3 give the reductions and specify the earlier hand proofs used. Sections 4 to 11 prove the new matching and exchange result. The final section reports computational checks. No finite census enters the proof.
+
+\Needspace{8\baselineskip}\section{Comparisons and two previous lemmas}
+For \(1\le r<2\), let the first \(s\) agents pick once, followed by two rounds of all agents in order. Each picks a cheapest item remaining. With equal counts the earlier owner wins termwise. The later owner compares all but her last pick against the next picks of the earlier one, bounding the excess by \(r-1\le1\). The two full rounds suffice for a short owner against a long one. A long owner may delete her first pick, cheapest in her pile, and compare termwise against a short one. Henceforth put \(H=\lfloor r\rfloor\ge2\).
+
+\textbf{Singleton exchange.} Start from partial EFX. Each waiting agent holds a singleton and has a distinct cheap item reserved. In turn she trades her singleton for a minimum pile in her view, possibly her own, and adds her reserved item. Her worst deletion leaves the old minimum, at most \(r\). A displaced owner now holds a singleton. Other agents see just a permutation and one increase, and other waiters retain singletons.
+
+\textbf{The count \(j=-1\).} Set aside \(n\) empty items. Match all \(n+s-1\) visible items to one cheap slot per agent plus a second on any \(s-1\) owners. This fits by Hall's theorem. Reserve a single owner's cheap singleton and give her the one remaining empty item in its place. Each cheap pair leaves one, so exchange applies. Restore an empty item per pile, raising old comparisons equally. A new item is at least as costly as any old one.
+
+\step{Inputs to the reduction}
+
+Write \(M(Z)\) for the number of visible items seen only within \(Z\). Use the core lemmas in Section 2 of each bundled note AC and AG. In local parameters \(k,b,l\) for population, excess over \(2k\) and missing empty items, assume \(b\ge1\), \(0\le l\le k\), \(M(Z)\le3|Z|\) and \(b-(H-1)l\le k\) if \(l>0\).
+
+\begin{itemize}
+\tightlist
+\item
+  AC requires \(\lambda\ge b\) and \(M(Z)\le2|Z|+b\).
+\item
+  AG requires \(\lambda\ge b-1\), \(b\ge5\) and \(0\le l\le b-2\).
+\end{itemize}
+
+Both give nonempty EFX with deletions bounded by \(2r\). For AC with \(2\le l<b\) and \(b>(H-1)l\), there are no singletons. Indeed its root, cycle and two-side rules use ordinary long piles or mixed piles without exchange in this range. At \(l=0\) the AC round also has no singletons.
+
+\Needspace{8\baselineskip}\section{Reducing internal concentrations}
+Take \(j\ge0\). If the maximum of \(M(T)-2|T|\) exceeds \(s\), take a smallest maximizer and put \(c=2\). Otherwise if the maximum of \(M(T)-3|T|\) is positive take a smallest maximizer and put \(c=3\). Neither strict test can select \(V\). If neither succeeds take \(T=\varnothing\) and \(c=3\).
+
+Let \(a=|T|\), \(k=n-a\) and \(l_0=j+a-M(T)\). The complement sees \(k+s+l_0\) items, so \(l_0\ge-1\). By comparing with \(T\setminus A\), each nonempty \(A\subseteq T\) touches at least \(c|A|+1\) internal chores. Give every member a cheap internal pair and \(d\) distinct owners a third item, where \[
+ d=\begin{cases}
+ 1&l_0=-1,\\
+ 0&l_0=0,\\
+ \max(0,\lceil(s-k-(H-1)l_0)/H\rceil)&l_0>0.
+ \end{cases}
+\] Residual internal counts are \(M(T\cup Z)-M(T)\le c|Z|\). Thus at \(c=2\) we have \(s+l_0\le k\) and \(d\le1\). At \(c=3\), \(s+l_0\le2k\), \(d\le a\) and the failed first test gives the additional bound \(2|Z|+s-a\). Hall therefore supplies the removed piles. On the complement \(b=s-d\), \(l=l_0+d\) and the remaining \(2k+b\) chores include \(k+b+l\) visible ones. This implies \(l\le k\). The room condition of Section 2 follows from the ceiling.
+
+\textbf{If \(d>0\)}, surplus is at least \(b\) and both AC caps hold. For \(l_0>0\), \(s-k>(H-1)l_0\), so \(H\le k\) and \(b-(H-1)l>k-H\ge0\) with \(l\ge2\). Otherwise \(l=0\). AC gives no singletons, protecting the returning triples.
+
+\textbf{If \(d=0\)}, when \(l\le s-2\) use the repaired AG core lemma (in particular, when \(l=1\) and residual surplus satisfies \(\lambda\ge s\), either AC applies directly since \(M'(Z)\le |Z|+1\le 2|Z|+s\) for proper \(Z\) and \(k+s+1\le 2k+s\) for the full set, or the three-case \(j=1\) construction of repaired AG §15 applies across all price regimes). Otherwise \(s+l\le2k\) implies \(k\ge s\). Apply the new lemma below. Returning pairs need only nonempty piles. Each restored pile costs at least \(2r\) to remaining agents.
+
+\Needspace{8\baselineskip}\section{A matching for all the long piles}
+\textbf{Upper inventory lemma.} Reuse \(n,s,j\) for the remaining problem, with \(5\le s\le n\). Put \(t=s-1\). Assume \(t\le j\le n\), \(\lambda\ge t\) and \[
+             M(Z)\le\min(3|Z|,2|Z|+s)\quad(Z\subseteq V).
+\] Then EFX exists with nonempty piles and every deletion costing at most \(2r\).
+
+If an owner has three private items, give her all three. Apply AC to the others with \(b=s-1\), \(l=j-1\). Surplus and room suffice, and subtracting three from the caps on \(Z\) enlarged by that owner gives both residual caps. No new empty item was left behind. Here \(l\ge3\). Any final singleton is an original empty item, as seen in AC's exchange step. Thus the returning owner leaves two against every other pile, and her pile costs \(3r\) to others. We may henceforth assume \(M(\{i\})\le2\) for every \(i\).
+
+\step{The graph}
+
+Create one vertex per visible chore. Each ordinary owner has three copies, each joined to all her visible items, with an edge between the last two copies. Thus a perfect matching gives her either one or three cheap chores.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Marked case, \(j=t\).} Pick an arbitrary owner \(w\). Replace her three copies by four copies without internal edges. A perfect matching gives her four cheap chores. Exactly \(s-2\) others get cheap triples by the total count. The remaining \(n-j\) owners each have one cheap chore.
+\item
+  \textbf{Ordinary case, \(j\ge s\).} Use ordinary copies for everyone. Add \(j-s\) dummy vertices adjacent to every item. A perfect matching gives exactly \(s\) cheap triples and singles elsewhere, leaving the items matched to dummies available for Section 5.
+\end{itemize}
+
+The graph has even order in both cases. A perfect matching does not have to exist. Section 6 turns its failure into a different allocation.
+
+\Needspace{8\baselineskip}\section{Completing a perfect matching}
+In the ordinary case retain the matched cheap slots and offer up to three per agent. We may augment the matching to cover every visible item since \(M(Z)\le3|Z|\) is precisely the required item-side Hall bound. Each augmentation preserves previously covered slots. There are now at least \(s\) triples.
+
+While there are more than \(s\) triples, start from all triple owners. Follow held items to agents who see them, using all reachable owners. If no single is reached, the reached owners \(Z\) hold at least \(2|Z|+s+1\) items, all internal to \(Z\). This violates the other cap. Transfer along a shortest path to a single, moving one cheap item along each edge. The intermediate sizes are unchanged. One triple and one single have become two pairs. Stop with exactly \(s\) triples, \(j-s\) pairs and \(n-j\) singles.
+
+\step{Empty items and the price}
+
+In the ordinary case reserve each singleton's cheap item and replace it with one empty chore. Every cheap pile leaves at most two, and every rival pile costs at least two. Restore the reserved items by singleton exchange. In the marked case the same proof works for \(r\ge3\), with three in place of two. This handles all the empty chores.
+
+In the marked case at \(2\le r<3\), simply add an empty item to each cheap singleton. Each such owner leaves at most \(r\) and sees all cheap triples or quadruples at cost at least three. Each owner of a cheap triple or quadruple leaves at most three, and the short piles cost at least \(r+1\). This gives EFX.
+
+\step{A comparison for the rest of the proof}
+
+A different sufficient condition is to start with one or two cheap chores per owner and add one item to every pile, ensuring that every other agent misses some item there. Every deletion then leaves at most \(r+1\), while every rival pile costs at least \(r+1\). This also works for a wholly cheap triple whose owner alone sees all three. We call these mixed allocations.
+
+\Needspace{8\baselineskip}\section{Reading a failed matching}
+For a graph \(G\) let \(o(G)\) count odd components and let \(\nu(G)\) be maximum matching size. We use the Tutte--Berge formula (Theorem 2.1 of Goemans \cite{goemans}) \[
+ |V(G)|-2\nu(G)=\max_S\{o(G-S)-|S|\}.
+\] When matching fails, fix a maximizing set with deficiency \(\Delta\ge2\).
+
+If some copies of an owner remain, restore any deleted copies of that owner. With a surviving adjacent item, all such neighbors are in one component and each restoration can lose at most one odd component. Without adjacent items, an internal edge or isolated vertex gives the same bound. Thus we can assume only whole owners are deleted. Write \(T\) for them, \(h=|T|\), and \(D\) for the deleted items, \(d=|D|\).
+
+All dummies must be deleted. Indeed, if one survives with any items, it joins all those items and adjacent owners into one component. Owners \(U\) with no surviving neighbor contribute one odd component each. For \(U\ne\varnothing\) we have \(d\ge |U|+t\). For \(U=\varnothing\) at most one odd component remains. Neither allows deficiency two. With every item deleted the surviving owners and dummies together contribute at most \(n+j-s\) odd components, again insufficient.
+
+\step{The remaining components}
+
+Let \(I\) count surviving items seen only by \(T\), so \(I\le3h\). Set these isolated vertices aside. In the remaining incidence graph use one vertex per surviving owner. Include isolated owners as separate components. Each component has owner set \(A_i\), item set \(B_i\), and integer excess \(e_i=|B_i|-|A_i|\). Consequently \[
+ \sum_i e_i=t+1+j+h-d-I . \tag{1}
+\] An ordinary component contributes \(e_i\bmod 2\) to the odd count, even for an isolated owner. If the surviving mark lies in a component with items, its contribution is flipped. An isolated mark contributes four instead of one. Call this correction \(\mu\), zero when no mark survives. Write \(a=1\) if the mark is deleted and zero otherwise.
+
+\Needspace{8\baselineskip}\section{Deleting at least the surplus threshold}
+Write \(u=\max(0,j-s)\) for the number of dummies. The normalized deletion in Section 6 gives \[
+ 2\le\Delta=I+\sum_i(e_i\bmod 2)+\mu-3h-a-d-u. \tag{2}
+\] Here a negative odd integer also has residue one. Suppose \(d\ge t\) and put \[
+ N=\sum_i\max(0,-e_i),\quad
+ \alpha=d-t-N,\qquad F=\sum_i\lfloor |e_i|/2\rfloor .
+\] Then \(\alpha\ge0\). If \(N>0\), the union of owners of negative components has surplus at most \(d-N\), since it sees only its surviving stock and possibly the deleted items. Otherwise use \(d\ge t\).
+
+By (1) the sum of the positive excesses is \(j+1+h-I-\alpha\). Replacing the residue sum by \(\sum_i e_i+2N-2F\) in (2) gives \[
+ \Delta=\begin{cases}
+ 2-2(h+\alpha+F)&\text{ordinary},\\
+ 1+\mu-a-2(h+\alpha+F)&\text{marked}.
+ \end{cases} \tag{3}
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  In the ordinary case \(h=\alpha=F=0\). There are \(j+1\) positive components, all of excess one.
+\item
+  In the marked case \(\mu\le3\), so \(h+\alpha+F\le1\). If \(h=1\), the mark is isolated, all positive excesses equal one and their number is \(j+2-I\). If \(h=0\) there are at least \(j\) positive components, except when one has excess three and all other positive excesses are one. In that exception there are \(j-1\) positive components and the isolated mark lies outside them.
+\end{itemize}
+
+\step{Keeping a matching in each stock}
+
+In the positive components choose a subset of owners minimizing the number of neighbors within \(B_i\) minus its size, allowing the empty set. The sum of these minima is at least \(-\alpha\). Indeed combine all chosen subsets with every negative component and repeat the neighborhood bound using \(d\) deleted items. If the union is empty the claim holds immediately. Section 9 explains the resulting restriction of the stocks.
+
+\Needspace{8\baselineskip}\section{Deleting fewer items than the surplus threshold}
+Let \(p=t-d>0\). Every nonempty subset of a component sees at least its size plus \(p\) items in its stock \(B_i\), by the surplus assumption. Hence each \(e_i\ge p\). In particular no mark is isolated. Let \(q\) count components contributing one to the odd count, after any parity flip.
+
+\textbf{Marked case.} By (2), \(q\ge d+2+3h-I\). Bounding the sum (1) below by \(pq\) and using \(I\le3h\) gives \[
+              p(d+2)\le 2t+1-d-2h,\qquad d(p-1)\le1-2h .
+\] Thus \(h=0\). Since \(t\ge4\), \(1\le d\le t-2\) would give \(d(t-1-d)\ge t-2>1\). At \(d=0\) there are exactly two components of excesses \(t,t+1\) by (1). At \(d=t-1\) there are at least \(t+1\) components.
+
+\textbf{Ordinary case.} Let \(v\) be the smallest odd integer at least \(p\). Now \(q\ge j+1-p+3h-I\). Every contributing component costs at least \(v\) units of excess, so \[
+ v(j+1-p)\le j+1+p-2h . \tag{4}
+\] At \(p=1\) this gives \(h\le1\). With \(h=0\) there are at least \(j\) components. With \(h=1\) equality forces exactly \(j+3-I\) components, all with excess one.
+
+For even \(p\ge2\), (4) implies \(p(j+1-p)\le2p-2h\). Since \(j\ge t+1\ge p+1\), necessarily \(h=0\), \(d=0\), \(j=t+1\). For odd \(p\ge3\), (4) gives \(j\le p+1+(2-2h)/(p-1)\). If \(h=1\), equality forces \(I=3\) in the bound using \(I\le3h\), excluded by the singleton cap. Thus \(h=0\). Either \(d=0,j=t+1\) or \(p=3,t=4,j=5,d=1\). The latter gives three groups of excess three. At \(d=0\) the sum \(2t+2\) allows exactly two groups, since at least two contribute and \(3t>2t+2\).
+
+\Needspace{8\baselineskip}\section{Private stocks and one exceptional owner}
+First suppose \(d>0\). Keep only components with \(e_i>0\). For \(d\ge t\), remove from each such component the largest minimizing subset from Section 7 and all its neighbors within \(B_i\). The remainder is nonempty on the owner side by positive excess. Every nonempty subset of remaining owners sees at least its size plus one remaining stock item. Otherwise adjoining that subset would contradict minimality or maximality of the removed set. The new excess is at least \(e_i\). For \(d<t\) the same expansion already holds without restriction by Section 8.
+
+Call the remaining groups classes. Their stocks are disjoint. Each stock item is seen only in its own class, with the possible exception of the one deleted owner \(z\) if \(h=1\). Owners outside the classes are still part of the allocation.
+
+\step{Removing the exception}
+
+If \(h=1\), all original positive excesses were one. There are \(j+2-I\) classes in the marked case and \(j+3-I\) in the ordinary case. Here \(I\le2\) items are private to \(z\). Count how many classes have a stock item seen by \(z\).
+
+\begin{itemize}
+\tightlist
+\item
+  If at least \(3-I\) do, give \(z\) her \(I\) surviving private items and one cheap stock item from each of \(3-I\) distinct such classes. This triple is cheap to her and cannot be entirely cheap to anyone else. Do not use these classes again for reservations. At least \(j-1\) classes remain available.
+\item
+  Otherwise at least \(j\) classes have stocks unseen by \(z\). Use only those classes and keep \(z\) among the owners who need a cheap base.
+\end{itemize}
+
+\step{Reservations}
+
+With a fixed triple for \(z\) reserve \(j-1\) items. Otherwise reserve \(j\). Normally take one from each of that many available classes. For the two exceptions below \(h=0\).
+
+\begin{itemize}
+\tightlist
+\item
+  With \(j-1\) positive components in Section 7, take one from each and a second from the class with original excess three.
+\item
+  With three components of excess three in Section 8, take two, two and one respectively.
+\end{itemize}
+
+Choose the reserved stock items outside a matching of one private stock item to each class member. Such a matching exists by Hall's theorem. The excess supplies the required choices.
+
+\Needspace{8\baselineskip}\section{Matching the bases and exchanging the reservations}
+Work with the \(k\) owners still needing piles after any fixed triple, and put \(b=s\) without that triple and \(b=s-1=t\) with it. There are \(k+b\) remaining visible items after setting aside the reservations. Indeed when \(z\) takes a triple it includes all items seen only by \(z\) outside \(D\). An item in \(D\) seen only by \(z\) would become isolated upon restoration to the graph, contradicting maximal deficiency. Thus all remaining visible items have an eligible owner.
+
+\textbf{Base matching.} Write \(g(A)\) for the remaining visible neighborhood size minus \(|A|\). For a nonempty \(A\) start with one of its classes, or with its members outside the classes if any. That part has original surplus at least \(t\) and loses at most the items taken from its own stock. Every further class adds at least its participating size in new stock neighbors by the preserved matchings. This also holds in a class supplying a chore to the fixed triple, since deleting any one stock item preserves Hall. When \(z\) remains, classes she sees need not have private stocks relative to her. Treat those entire classes as outside the classes for this count, since no reservation touches them.
+
+Thus \(g(A)\ge t-1\), with one possible exception when \(A\) meets only classes supplying two items. If it meets just one such class, \(g(A)\ge t-2\) and its complement has at least three owners. In Section 7 the isolated mark and at least \(j-2\) other classes remain. In Section 8 each of the two other classes has size at least two by the three-slot cap. If \(A\) meets two double suppliers in Section 8, the second supplies at least its participating size plus one since \(p=3\).
+
+All first slots therefore fit. For the item side take a proper subset \(Z\) with nonempty complement \(A\). Its internal count is \(|Z|+b-g(A)\), at most \(2|Z|\) by the preceding bounds for \(|Z|\ge2\). For a singleton \(|Z|=1\), without a fixed triple the original singleton cap of two applies directly; with a fixed triple we have \(b=t\), no double suppliers, and \(g(A)\ge t-1\), giving \(M_{\text{base}}(Z)=1+b-g(A)\le 1+t-(t-1)=2\). The empty group has no internal items and the full count fits since \(b\le k\). Augment to cover all items with one or two cheap slots per owner. Section 11 completes the exchange.
+
+\Needspace{8\baselineskip}\section{Completing mixed allocations}
+Each supplying class has a recipient holding at least one of its stock items. Indeed at least one remains after reservation, and all are matched within the class. A double supplier has at least two such recipients. Its original excess was three, and its size is at least two by the cap of three per owner, also after restriction since the remaining stock is internal. Thus three or more stock items remain and each base has size at most two.
+
+List the reservations and recipients in the same class order with the same multiplicities. Send each reservation to the next recipient cyclically, shifting by two positions instead of one if there is a double supplier. In the latter case there are at least four positions. Hence source and destination classes always differ. The receiving pile contains stock items of two different classes, so no other agent---except possibly a fixed-triple owner \(z\), whose cheap triple leaves cost \(2\) against every rival pile of length at least \(2\)---sees all of it. When \(z\) instead needs a base, all supplying classes were chosen unseen by her, so she does not see all of any receiving pile either. Add an empty item to every remaining base. Apply Section 5.
+
+\step{\texorpdfstring{Two separated sides when \(d=0\)}{Two separated sides when d=0}}
+
+The two sides have sizes \(a,b\) and excesses \(u,v\) with \(u+v=s+j\) and \(t\le u,v\le t+2\). No item crosses. Choose \(x\) second slots on the first side and \(s-x\) on the other, requiring \[
+ 0\le x\le a,\quad 0\le s-x\le b,\qquad
+ 0\le u-x\le b,\quad 0\le v-s+x\le a.
+\] The next section verifies feasibility for both values of \(j\).
+
+On each side match a first slot per owner and then augment to the specified number of second slots. A proper internal set of size \(q\ge2\) on that side has at most \(q+2\) internal items, by the surplus of the rest of that side. Singletons have at most two. Thus only total capacity can constrain the number matched. Send the \(u-x\) and \(v-s+x\) spare items to distinct owners on the opposite side. Fill the other bases with empty items. Section 5 applies.
+
+\Needspace{8\baselineskip}\section{Side quotas and polynomial construction}
+For both separated cases it suffices to check that the interval \[
+ [\max(0,s-b,u-b,s-v),\ \min(a,s,u,a+s-v)]
+\] is nonempty. We have \(s,j\le n=a+b\) and \(u,v\le n\). The latter is immediate except possibly when \(j=s=n\). But then the total stock is \(3n\), so both sides saturate their three-slot caps. Both excesses are even, contrary to the two odd components required in Section 8. Also \(s-1\le u,v\le s+1\), and \(a,b\ge1\).
+
+Each lower entry is now at most each upper entry. In particular \(s-b\le a+s-v\) uses \(v\le n\), \(u-b\le a\) uses \(u\le n\), and \(u-b\le a+s-v\) uses \(u+v=s+j\le s+n\). Thus one can choose an integer \(x\). Since each side has surplus at least \(t\), all first slots fit. The proper internal bounds of Section 11 ensure that augmenting on the first side reaches at least \(\min(2a,a+u)\) slots, and likewise on the second. This finishes the upper inventory lemma and Theorem AH.
+
+\step{Extracting the obstruction}
+
+For a graph \(G\) write \(\delta(G)=|V(G)|-2\nu(G)\). Compute a maximum matching. If the empty set does not attain the formula in Section 6, some nonempty maximizing set exists. Deleting any vertex of that set raises \(\delta\) by one, by testing the remaining set and observing that a single deletion decreases matching size by at most one. Find such a vertex by trying all vertices with polynomial maximum matching. Repeat until the empty set attains the formula. The vertices deleted together form a maximizing set of the original graph.
+
+The internal maximizations reduce by complementation to minimizing \(|N(A)|-c|A|\). Take source arcs of capacity \(c\) to owners, large arcs to their visible items and unit arcs from items to the sink. The source-side owners minimize the objective up to a constant. Scaling finite capacities by \(n+1\) and increasing owner rewards by one selects a largest minimizer. This also gives the restrictions of Section 9 at \(c=1\). All remaining matching and transfer steps take polynomial time.
+
+\Needspace{8\baselineskip}\section{Checks, dependencies and scope}
+\textbf{Exact interval certificates.} The file \texttt{examples.jsonl} records 2,838 distinct labelled profiles and allocations covering all ratios on 26,306 intervals and rays. Of these profiles, 2,642 have \(j\ge s-1\) and 1,818 have \(\lambda=s-1\). A standard-library verifier enumerated agent subsets, checked labelled partitions and tested 10,457,498 directed deletion comparisons. Each comparison for a fixed allocation is affine in \(r\). Finite intervals use both endpoints. On a ray, the slope test uses prices zero and one. It also checked the \(2r\) bound.
+
+\textbf{Direct demand tests.} For 1,941 eligible profiles with at most eight agents we compared perfect matching against direct Hall inequalities for all choices of the triple owners, stopping at a feasible choice. In the marked case we tested every possible mark. There were 5,480 successes and 91 obstructions. The decisions agreed on all 5,571 tests. For the obstructions a separate bit-set computation checked the odd-component count in the original graph after deletion. We verified the resulting allocations directly.
+
+\textbf{Constructed barriers.} We separately supplied 151 admissible deletion patterns with deficiency at least two, exercising both exceptional-owner exchange routines, one and two double suppliers, and zero and negative local minima. Of these 151 patterns, 106 are maximizing deletions (91 at deficiency two and 15 at deficiency four), while the 45 \texttt{special\ few} patterns have supplied deficiency two against true maximum deficiency four (testing the \texttt{avoid\ special} exchange path directly rather than asserting reachability under a maximizing deletion). In 31 cases with \(s=5\) we also asked the matching solver to recover an obstruction. It need not choose the supplied one.
+
+\textbf{Adversarial regression checks.} Following an independent Codex adversarial audit that exposed a false one-owner Hall claim in the earlier AG §15 draft, the bundled repaired AG module and this constructor were verified on the five-agent direct counterexample (\(n=5, s=5, j=1, \lambda=5\)) and six-agent projected counterexamples (\(n=6, s=5, j=4, \lambda=4\) and \(n=6, s=6, j=4, \lambda=5\)) across all price regimes (\(r \in \{2, 5/2, 3, 4, 5, 6, 7, 10, 10^{10}\}\)).
+
+\step{Dependencies}
+
+The archive contains the exact earlier proofs and implementations used in Sections 2 to 4.
+
+\begin{itemize}
+\tightlist
+\item
+  AC, \emph{Chore EFX at the surplus boundary}, Section 2 for the core statement and Sections 3 to 8 for the completion rules.
+\item
+  AG, \emph{Chore EFX with a variable number of high chores}, Section 2 for the core statement and Sections 4 to 23 for its proof.
+\item
+  For the general matching theorem see Michel X. Goemans, \href{https://math.mit.edu/~goemans/18433S15/matching-nonbip-notes.pdf}{Lecture notes on non-bipartite matching}, MIT 18.433, Theorem 2.1 and the matching algorithm.
+\end{itemize}
+
+The proof uses no finite enumeration; the computational checks exercise the polynomial-time constructor and independently verify sampled allocations and matching decisions. Context: Kobayashi, Mahara and Sakamoto \cite{kms} give EFX for \(m\le 2n\) under general additive chores; He and Tao \cite{ht} show nonexistence for tri-valued chores at \(n\ge 4\), Pareto incompatibility for positive bi-valued chores at \(n\ge 4\), and common-pair bi-valued EFX at \(n=4\); Lin, Wu and Zhou \cite{lwz} study approximate EFX with fractional Pareto optimality for bi-valued chores. No Pareto efficiency, personalized-cost, or unrestricted existence claim follows here.
+
+
+\Needspace{8\baselineskip}
+\section*{Reproduction, authorship, and AI disclosure}
+\noindent The accompanying \code{supplement/} directory contains the polynomial-time constructor (\code{allocate.py}), the bundled pure-hand-proof core implementations (\code{prior/ac.py} and repaired \code{prior/ag.py}) and their full proof notes (\code{prior/efx-lines.pdf} and repaired \code{prior/efx-canopy.pdf}), the independent standard-library interval verifier (\code{audit.py}), direct Hall matching tests (\code{compare.py}), forced barrier tests (\code{barriers.py}), adversarial regression tests, and the replay driver (\code{replay.py}). Running \code{python3 -B supplement/replay.py} checks the manifest and all 2,838 stored profiles (10,457,498 directed comparisons) using only the Python~3.10+ standard library; adding \code{-{}-all} (requiring NetworkX) also regenerates all stored examples, runs direct matching comparisons and barrier tests, and tests the adversarial counterexamples across all price regimes.
+
+\medskip\noindent\textbf{Use of AI tools and review.}\enspace
+OpenAI Codex was used to develop the mathematical arguments, polynomial-time algorithms, test harnesses, and initial proof notes. Separate read-only Codex sessions conducted two rounds of independent adversarial referee audits on AC, AG, and AH, uncovering (i) a false one-owner Hall claim in the earlier AG~\S15 draft (repaired via the three-case $j=1, \lambda \ge s$ construction and verified over all 229,814 eligible 3- and 4-agent mask multisets and 3,071,576 calls), (ii) a fixed-triple rival-visibility over-check in \code{allocate.py} and Section~11 (repaired by exempting the fixed-triple owner whose cheap triple leaves cost $2$ against every rival pile of length at least $2$), and (iii) local clarifications in Sections~3, 10, and 13. Google Gemini (Antigravity) implemented the verified repairs, prepared the standalone preprint and verification package, and checked reproducibility. The author takes full responsibility for the content. No human specialist has refereed this preprint, and no priority is claimed.
+
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ht} W. He and B. Tao.
+EFX for additive chores: Nonexistence, Pareto incompatibility, and bi-valued existence.
+\href{https://arxiv.org/abs/2606.08872v3}{arXiv:2606.08872v3}, 2026.
+\bibitem{kms} Y. Kobayashi, R. Mahara, and S. Sakamoto.
+\href{https://doi.org/10.1016/j.tcs.2024.115010}{EFX allocations for indivisible chores: Matching-based approach}.
+\emph{Theoretical Computer Science} 1026, 115010, 2025.
+Numbering follows \href{https://arxiv.org/abs/2305.04168}{arXiv:2305.04168}.
+\bibitem{lwz} Z. Lin, X. Wu, and S. Zhou.
+\href{https://doi.org/10.24963/ijcai.2025/440}{Approximately EFX and fPO allocations for bivalued chores}.
+In \emph{Proceedings of IJCAI}, pp. 3952--3960, 2025.
+\bibitem{goemans} M. X. Goemans.
+\href{https://math.mit.edu/~goemans/18433S15/matching-nonbip-notes.pdf}{Lecture notes on non-bipartite matching (18.433)}.
+Massachusetts Institute of Technology, 2015.
+\end{thebibliography}
+\end{document}
